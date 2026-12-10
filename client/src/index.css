@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .dark {
+    /* Deep futuristic dark background */
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary: Luminous Neon Green */
+    --primary: 160 84% 39%;
+    --primary-foreground: 222 47% 4%;
+    
+    /* Secondary: Electric Blue */
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 210 40% 98%;
+    
+    /* Accent: Holographic Purple */
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+    
+    --muted: 215 28% 12%;
+    --muted-foreground: 215 20% 65%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 215 28% 12%;
+    --input: 215 28% 12%;
+    --ring: 160 84% 39%;
+    
+    --radius: 0.75rem;
+
+    --font-sans: 'Outfit', sans-serif;
+    --font-display: 'Outfit', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/30 selection:text-primary;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.05), transparent 25%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+  
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-md border border-white/5 shadow-lg shadow-black/50 transition-all duration-300;
+  }
+  
+  .neon-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+  
+  .neon-text-glow {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-500 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:border-secondary/50 hover:-translate-y-1.5;
+  }
+
+  .matrix-bg {
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
