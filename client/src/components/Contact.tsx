@@ -102,9 +102,9 @@ export function Contact() {
                 <div>
                   <h4 className="font-semibold text-foreground">Social Graph</h4>
                   <div className="flex gap-4 mt-1">
-                    <a href="#" className="hover:text-accent transition-colors font-mono text-sm">GitHub</a>
-                    <a href="#" className="hover:text-accent transition-colors font-mono text-sm">LinkedIn</a>
-                    <a href="#" className="hover:text-accent transition-colors font-mono text-sm">Insta</a>
+                    <a href="https://github.com/PujithAmar" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors font-mono text-sm">GitHub</a>
+                    <a href="https://www.linkedin.com/in/pujithamar" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors font-mono text-sm">LinkedIn</a>
+                    <a href="https://www.instagram.com/pujith2u" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors font-mono text-sm">Insta</a>
                   </div>
                 </div>
               </div>

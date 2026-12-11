@@ -1,6 +1,6 @@
 import { asc } from "drizzle-orm";
 import { db } from "./db";
-import { projects, resources } from "@shared/schema";
+import { messages, projects, resources, type InsertMessage } from "@shared/schema";
 
 export const storage = {
   async getProjects() {
@@ -16,8 +16,8 @@ export const storage = {
     return await db.select().from(resources).orderBy(asc(resources.id));
   },
 
-  async createMessage(data: any) {
-    // If you have messages table
-    return data;
+  async createMessage(data: InsertMessage) {
+    const [created] = await db.insert(messages).values(data).returning();
+    return created;
   },
 };

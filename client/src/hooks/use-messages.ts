@@ -12,7 +12,11 @@ export function useCreateMessage() {
       });
       
       if (!res.ok) {
-        const errorData = await res.json().catch(() => ({ message: "Failed to send message" }));
+        const errorData = (await res
+          .json()
+          .catch(() => ({ message: "Failed to send message" }))) as {
+          message?: string;
+        };
         throw new Error(errorData.message || "Failed to send message");
       }
       

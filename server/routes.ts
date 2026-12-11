@@ -5,6 +5,7 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import { db } from "./db";
 import { projects, resources } from "@shared/schema";
+import { sendContactNotification } from "./email";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -33,6 +34,11 @@ export async function registerRoutes(
     try {
       const input = api.messages.create.input.parse(req.body);
       const message = await storage.createMessage(input);
+      await sendContactNotification(input, {
+        apiKey: process.env.RESEND_API_KEY,
+        toEmail: process.env.CONTACT_NOTIFY_EMAIL,
+        fromEmail: process.env.RESEND_FROM_EMAIL,
+      });
       res.status(201).json(message);
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -91,7 +97,7 @@ async function seedDatabase() {
           techStack: "React 19, Vite, TypeScript, Tailwind CSS, Recharts, Node.js, Apache Hive, Hadoop HDFS, HiveQL, Docker Compose, Vitest, ESLint",
           role: "Big Data & Full-Stack Developer",
           impact: "• Analyzed 7,105 restaurant records.\n• Developed 8 interactive visualization panels.\n• Identified popular cuisines and top-rated restaurants.\n• Analyzed pricing, ratings, and ordering preferences.\n• Enabled custom HiveQL queries.",
-          linkDemo: "https://zigrus.zigrus.workers.dev",
+          linkDemo: "https://zigrus.pujiths.workers.dev",
           linkGithub: "https://github.com/PujithAmar/Zigrus2BigData",
           imageUrl: "thumbnail3.png"
         },
@@ -128,10 +134,10 @@ async function seedDatabase() {
     if (existingResources.length === 0) {
       await db.insert(resources).values([
         {
-          title: "Attention Is All You Need",
+          title: "Research Paper",
           category: "Research Paper",
-          url: "https://arxiv.org/abs/1706.03762",
-          description: "The seminal paper introducing the Transformer architecture."
+          url: "https://guilty-aqua-9ursmkng.edgeone.dev",
+          description: "A Review of Deep Learning and Machine Learning Architectures for Real-Time Animal-Vehicle Collision Avoidance Systems."
         },
         {
           title: "Hugging Face Course",
@@ -146,10 +152,10 @@ async function seedDatabase() {
           description: "The latest ML research combined with the code to implement it."
         },
         {
-          title: "PyTorch Documentation",
+          title: "A Comprehensive Review of Model",
           category: "Essential Library",
-          url: "https://pytorch.org/docs/stable/index.html",
-          description: "The go-to framework for deep learning research and deployment."
+          url: "https://mindreserchpaper.linkyhost.page",
+          description: "Early Prediction of Childhood Trauma, Stress, Anxiety, and Depression via Machine Learning"
         }
       ]);
     }
